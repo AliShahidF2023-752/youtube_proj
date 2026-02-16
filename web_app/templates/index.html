@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI YouTube Automation — Admin Panel</title>
+    <meta name="description" content="Admin panel for managing AI-powered YouTube video automation pipeline">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+    <div class="layout">
+        <!-- ─── Sidebar ──────────────────────────────── -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h1>🤖 AI YouTube</h1>
+                <p>Automation System</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-item active" data-section="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </div>
+                <div class="nav-item" data-section="sources">
+                    <span class="icon">📡</span> News Sources
+                </div>
+                <div class="nav-item" data-section="scripts">
+                    <span class="icon">📝</span> Scripts
+                </div>
+                <div class="nav-item" data-section="videos">
+                    <span class="icon">🎬</span> Videos
+                </div>
+                <div class="nav-item" data-section="channels">
+                    <span class="icon">📺</span> Channels
+                </div>
+                <div class="nav-item" data-section="logs">
+                    <span class="icon">📋</span> System Logs
+                </div>
+            </nav>
+            <div style="padding: 16px 24px; border-top: 1px solid var(--border-color); font-size: 11px; color: var(--text-muted);">
+                v1.0.0 · MVP
+            </div>
+        </aside>
+
+        <!-- ─── Main Content ─────────────────────────── -->
+        <main class="main">
+            <!-- Toast Container -->
+            <div id="toast-container" class="toast-container"></div>
+
+            <!-- ═══ Dashboard ═══ -->
+            <div id="section-dashboard" class="section active">
+                <div class="page-header">
+                    <div>
+                        <h2>Dashboard</h2>
+                        <p class="subtitle">System overview and recent activity</p>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="label">News Sources</div>
+                        <div class="value" id="stat-sources">0</div>
+                        <div class="icon-bg">📡</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Total Articles</div>
+                        <div class="value" id="stat-articles">0</div>
+                        <div class="icon-bg">📰</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Unprocessed</div>
+                        <div class="value" id="stat-unprocessed">0</div>
+                        <div class="icon-bg">⏳</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Scripts</div>
+                        <div class="value" id="stat-scripts">0</div>
+                        <div class="icon-bg">📝</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Total Videos</div>
+                        <div class="value" id="stat-videos">0</div>
+                        <div class="icon-bg">🎬</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Completed</div>
+                        <div class="value" id="stat-done">0</div>
+                        <div class="icon-bg">✅</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Errors</div>
+                        <div class="value" id="stat-errors">0</div>
+                        <div class="icon-bg">❌</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Uploaded</div>
+                        <div class="value" id="stat-uploads">0</div>
+                        <div class="icon-bg">🚀</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 style="font-size:16px;margin-bottom:16px">Recent Videos</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Channel</th>
+                                    <th>Status</th>
+                                    <th>Progress</th>
+                                    <th>Created</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-videos-body">
+                                <tr><td colspan="5" style="text-align:center;color:var(--text-muted)">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ Sources ═══ -->
+            <div id="section-sources" class="section">
+                <div class="page-header">
+                    <div>
+                        <h2>News Sources</h2>
+                        <p class="subtitle">Manage RSS feeds and web pages to crawl</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal('modal-add-source')">+ Add Source</button>
+                </div>
+                <div class="card">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Name</th><th>URL</th><th>Type</th><th>Category</th><th>Status</th><th>Articles</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="sources-body">
+                                <tr><td colspan="7" style="text-align:center;color:var(--text-muted)">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ Scripts ═══ -->
+            <div id="section-scripts" class="section">
+                <div class="page-header">
+                    <div>
+                        <h2>Generated Scripts</h2>
+                        <p class="subtitle">AI-generated YouTube scripts from news articles</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>ID</th><th>Title</th><th>Channel</th><th>Status</th><th>Created</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="scripts-body">
+                                <tr><td colspan="6" style="text-align:center;color:var(--text-muted)">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ Videos ═══ -->
+            <div id="section-videos" class="section">
+                <div class="page-header">
+                    <div>
+                        <h2>Video Queue</h2>
+                        <p class="subtitle">Track video generation, processing, and uploads</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>ID</th><th>Channel</th><th>Status</th><th>Progress</th><th>Error</th><th>Created</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="videos-body">
+                                <tr><td colspan="7" style="text-align:center;color:var(--text-muted)">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ Channels ═══ -->
+            <div id="section-channels" class="section">
+                <div class="page-header">
+                    <div>
+                        <h2>YouTube Channels</h2>
+                        <p class="subtitle">Configure avatars, voices, styles, and schedules per channel</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal('modal-add-channel')">+ Add Channel</button>
+                </div>
+                <div class="card">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Channel</th><th>Voice</th><th>Engine</th><th>Style</th><th>Schedule</th><th>Privacy</th><th>Status</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="channels-body">
+                                <tr><td colspan="8" style="text-align:center;color:var(--text-muted)">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ Logs ═══ -->
+            <div id="section-logs" class="section">
+                <div class="page-header">
+                    <div>
+                        <h2>System Logs</h2>
+                        <p class="subtitle">Pipeline execution logs and error tracking</p>
+                    </div>
+                    <button class="btn btn-danger" onclick="clearLogs()">Clear Logs</button>
+                </div>
+                <div class="card" style="padding:0; max-height:600px; overflow-y:auto">
+                    <div id="logs-container">
+                        <div class="empty-state">
+                            <div class="icon">📋</div>
+                            <p>Loading logs...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ═══ Modals ═══ -->
+
+    <!-- Add Source Modal -->
+    <div id="modal-add-source" class="modal-overlay">
+        <div class="modal">
+            <h3>Add News Source</h3>
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="source-name" class="form-input" placeholder="e.g. TechCrunch RSS">
+            </div>
+            <div class="form-group">
+                <label>URL</label>
+                <input type="url" id="source-url" class="form-input" placeholder="https://feeds.feedburner.com/TechCrunch/">
+            </div>
+            <div class="form-group">
+                <label>Type</label>
+                <select id="source-type" class="form-select">
+                    <option value="rss">RSS Feed</option>
+                    <option value="web">Web Page</option>
+                    <option value="direct">Direct URL</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Category (optional)</label>
+                <input type="text" id="source-category" class="form-input" placeholder="technology">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('modal-add-source')">Cancel</button>
+                <button class="btn btn-primary" onclick="addSource()">Add Source</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Channel Modal -->
+    <div id="modal-add-channel" class="modal-overlay">
+        <div class="modal">
+            <h3>Add YouTube Channel</h3>
+            <div class="form-group">
+                <label>Channel ID</label>
+                <input type="text" id="channel-id" class="form-input" placeholder="e.g. tech_news_daily">
+            </div>
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="channel-name" class="form-input" placeholder="e.g. Tech News Daily">
+            </div>
+            <div class="form-group">
+                <label>Voice</label>
+                <select id="channel-voice" class="form-select">
+                    <option value="default_male">Default Male</option>
+                    <option value="default_female">Default Female</option>
+                    <option value="deep_male">Deep Male</option>
+                    <option value="soft_female">Soft Female</option>
+                    <option value="energetic_male">Energetic Male</option>
+                    <option value="calm_female">Calm Female</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>TTS Engine</label>
+                <select id="channel-engine" class="form-select">
+                    <option value="coqui">Coqui TTS</option>
+                    <option value="bark">Bark</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Video Style</label>
+                <select id="channel-style" class="form-select">
+                    <option value="news_anchor">News Anchor</option>
+                    <option value="explainer">Explainer</option>
+                    <option value="vlog">Vlog Style</option>
+                    <option value="documentary">Documentary</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Schedule (Cron)</label>
+                <input type="text" id="channel-cron" class="form-input" value="0 10 * * *" placeholder="0 10 * * *">
+            </div>
+            <div class="form-group">
+                <label>Upload Privacy</label>
+                <select id="channel-privacy" class="form-select">
+                    <option value="public">Public</option>
+                    <option value="unlisted">Unlisted</option>
+                    <option value="private">Private</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('modal-add-channel')">Cancel</button>
+                <button class="btn btn-primary" onclick="addChannel()">Create Channel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Detail Modal -->
+    <div id="modal-script-detail" class="modal-overlay">
+        <div class="modal" style="max-width:700px">
+            <h3>Script Details</h3>
+            <div id="script-detail-content">Loading...</div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('modal-script-detail')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

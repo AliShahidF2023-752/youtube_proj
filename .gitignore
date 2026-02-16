@@ -1,0 +1,48 @@
+# .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data & outputs
+data/
+output/
+*.db
+*.sqlite3
+*.mp4
+*.wav
+*.mp3
+*.jpg
+*.png
+
+# Models (too large for git)
+models/
+
+# Secrets
+.env
+config.yaml
+client_secrets.json
+token_*.pickle
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

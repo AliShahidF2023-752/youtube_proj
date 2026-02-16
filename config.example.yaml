@@ -1,0 +1,86 @@
+# ============================================================
+# AI YouTube Automation System — Configuration
+# Copy this file to config.yaml and fill in your values.
+# ============================================================
+
+# ---------- Database ----------
+database:
+  url: "sqlite:///data/automation.db"
+
+# ---------- News Crawler ----------
+crawler:
+  max_article_age_days: 3
+  request_timeout: 15
+  user_agent: "AIYouTubeBot/1.0"
+
+# ---------- Local LLM ----------
+llm:
+  # OpenAI-compatible API endpoint (llama.cpp, Ollama, vLLM, etc.)
+  api_url: "http://localhost:11434/v1/chat/completions"
+  model: "mistral"
+  temperature: 0.7
+  max_tokens: 2048
+
+# ---------- Remote GPU Server ----------
+gpu_server:
+  base_url: "http://YOUR_WINDOWS_GPU_IP:8001"
+  api_key: "your-gpu-server-api-key"
+  poll_interval_seconds: 10
+  timeout_minutes: 30
+
+# ---------- YouTube Upload ----------
+youtube:
+  credentials_dir: "data/youtube_credentials"
+
+# ---------- Scheduler ----------
+scheduler:
+  timezone: "UTC"
+
+# ---------- Channels ----------
+channels:
+  - id: "channel_1"
+    name: "AI News Daily"
+    youtube_channel_id: "UC_XXXXXXXX"
+    avatar_image: "assets/avatars/avatar1.png"
+    voice_id: "default_male"
+    voice_engine: "coqui"           # bark | coqui
+    video_style: "news_anchor"
+    background: "assets/backgrounds/studio1.jpg"
+    schedule:
+      cron: "0 10 * * *"           # Every day at 10:00 AM UTC
+    categories:
+      - "technology"
+      - "science"
+    upload_privacy: "public"        # public | unlisted | private
+
+  - id: "channel_2"
+    name: "Tech Breakdown"
+    youtube_channel_id: "UC_YYYYYYYY"
+    avatar_image: "assets/avatars/avatar2.png"
+    voice_id: "default_female"
+    voice_engine: "bark"
+    video_style: "explainer"
+    background: "assets/backgrounds/studio2.jpg"
+    schedule:
+      cron: "0 14 * * *"
+    categories:
+      - "technology"
+    upload_privacy: "unlisted"
+
+# ---------- Post-Processing ----------
+postprocess:
+  resolution: "1920x1080"
+  fps: 30
+  caption_font: "assets/fonts/Montserrat-Bold.ttf"
+  caption_font_size: 42
+  watermark: null
+
+# ---------- Admin Panel ----------
+web_app:
+  host: "0.0.0.0"
+  port: 8000
+
+# ---------- Logging ----------
+logging:
+  level: "INFO"
+  file: "data/logs/automation.log"
